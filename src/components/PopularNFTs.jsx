@@ -7,6 +7,8 @@
     likes: '1.2K',
     views: '8.3K',
     tag: 'Hot',
+    image: '/images/image1.jpg',
+    imageFit: 'contain',
     className: 'nft-1',
   },
   {
@@ -17,6 +19,8 @@
     likes: '940',
     views: '5.6K',
     tag: 'Trending',
+    image: '/images/image2.jpg',
+    imageFit: 'contain',
     className: 'nft-2',
   },
   {
@@ -27,6 +31,8 @@
     likes: '1.9K',
     views: '11.2K',
     tag: 'Limited',
+    image: '/images/image3.jpg',
+    imageFit: 'contain',
     className: 'nft-3',
   },
   {
@@ -37,6 +43,8 @@
     likes: '870',
     views: '4.8K',
     tag: 'Hot',
+    image: '/images/image4.jpg',
+    imageFit: 'contain',
     className: 'nft-4',
   },
   {
@@ -47,6 +55,8 @@
     likes: '2.3K',
     views: '14.7K',
     tag: 'Trending',
+    image: '/images/image5.jpg',
+    imageFit: 'contain',
     className: 'nft-5',
   },
 ]
@@ -90,7 +100,18 @@ function PopularNFTs() {
               key={nft.name}
               className="stagger-item pop-card frame group mx-auto w-full max-w-sm overflow-hidden rounded-3xl sm:max-w-none"
             >
-              <div className={`${nft.className} relative h-52 w-full border-b border-white/20`}>
+              <div
+                className={`${nft.image ? '' : nft.className} relative h-52 w-full border-b border-white/20 bg-slate-900`}
+              >
+                {nft.image && (
+                  <img
+                    src={nft.image}
+                    alt={nft.name}
+                    className="block h-full w-full"
+                    style={{ objectFit: nft.imageFit || 'cover' }}
+                    loading="lazy"
+                  />
+                )}
                 <span className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white">
                   {nft.tag}
                 </span>
@@ -144,4 +165,3 @@ function PopularNFTs() {
 }
 
 export default PopularNFTs
-

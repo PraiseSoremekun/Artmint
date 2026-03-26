@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const trustLogos = ['MetaMask', 'Ledger', 'Polygon', 'OpenSea']
+const featuredNftImage = '/images/image1.jpg'
 
 function Hero() {
   const [scrollY, setScrollY] = useState(0)
@@ -94,7 +95,18 @@ function Hero() {
               className="floating relative rounded-[2rem] border border-white/20 bg-slate-950/55 p-4 shadow-[0_24px_45px_rgba(6,11,28,0.62)] backdrop-blur"
               style={{ transform: `translateY(${scrollY * 0.05}px)` }}
             >
-              <div className="nft-1 relative h-[24rem] rounded-[1.5rem] border border-white/30 p-4 sm:h-[27rem]">
+              <div className="relative h-[24rem] overflow-hidden rounded-[1.5rem] border border-white/30 p-4 sm:h-[27rem]">
+                {featuredNftImage ? (
+                  <img
+                    src={featuredNftImage}
+                    alt="Featured NFT artwork"
+                    className="absolute inset-0 block h-full w-full object-cover"
+                    loading="eager"
+                  />
+                ) : (
+                  <div className="nft-1 absolute inset-0" />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-slate-900/10 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-full bg-gradient-to-r from-pink-500 to-orange-500 px-3 py-1 text-xs font-bold text-white">
                   Featured Drop
                 </span>
